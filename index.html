@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="container">
+    <section class="header">
+        <h1>Quiz Test</h1>
+        <p id="timer">Time Left: 10:00</p>
+    </section>
+
+    <section class="progress-container">
+        <progress id="progress-bar" value="0" max="100"></progress>
+    </section>
+</header>
+
+<main class="container">
+
+    <article class="quiz-box">
+        <h2 id="question"></h2>
+
+        <form>
+            <fieldset id="options"></fieldset>
+        </form>
+    </article>
+
+    <nav class="navigation">
+        <button id="prev" type="button">Previous</button>
+        <button id="next" type="button">Next</button>
+    </nav>
+
+    <section class="submit-section">
+        <p id="unanswered">Unanswered: 0</p>
+        <button id="submit" type="button">Submit</button>
+    </section>
+
+    <section class="result" id="result" style="display:none;">
+        <h2 id="score"></h2>
+        <p id="status"></p>
+        <button id="reset">Reset Quiz</button>
+    </section>
+
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
