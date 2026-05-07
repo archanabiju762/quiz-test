@@ -5,47 +5,119 @@
 <title>Quiz App</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<header class="container">
-    <section class="header">
-        <h1>Quiz Test</h1>
-        <p id="timer">Time Left: 10:00</p>
-    </section>
+<main>
 
-    <section class="progress-container">
-        <progress id="progress-bar" value="0" max="100"></progress>
-    </section>
-</header>
+<section id="quiz-container">
 
-<main class="container">
+    <div class="layout">
 
-    <article class="quiz-box">
-        <h2 id="question"></h2>
+        <div class="quiz-left">
 
-        <form>
-            <fieldset id="options"></fieldset>
-        </form>
-    </article>
+            <article class="quiz-card">
+                <h2 id="question">Loading...</h2>
+                <div id="options"></div>
+            </article>
 
-    <nav class="navigation">
-        <button id="prev" type="button">Previous</button>
-        <button id="next" type="button">Next</button>
-    </nav>
+            <nav>
+                <button id="prev">Previous</button>
+                <button id="next">Next</button>
+            </nav>
 
-    <section class="submit-section">
-        <p id="unanswered">Unanswered: 0</p>
-        <button id="submit" type="button">Submit</button>
-    </section>
+            <footer>
+                <button id="submit">Submit</button>
+                <button id="reset">Reset</button>
+            </footer>
 
-    <section class="result" id="result" style="display:none;">
-        <h2 id="score"></h2>
-        <p id="status"></p>
-        <button id="reset">Reset Quiz</button>
-    </section>
+        </div>
+
+        <aside class="quiz-right">
+
+            <div class="timer-card">
+
+                <div class="timer-box">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="ring-bg" cx="60" cy="60" r="52" />
+                        <circle class="ring-progress" cx="60" cy="60" r="52" />
+                    </svg>
+
+                    <div id="timer">05:00</div>
+                </div>
+
+                <p class="timer-label">Timer Remaining</p>
+            </div>
+
+<div class="question-list-card">
+
+    <div class="list-header" id="toggleQuestions">
+        <span>Quiz Questions List</span>
+        <span class="arrow">^</span>
+    </div>
+
+    <div class="question-list" id="questionList">
+
+        <div class="q-item done">
+            <span>Quiz question 1</span>
+
+        </div>
+
+        <div class="q-item done">
+            <span>Quiz question 2</span>
+        </div>
+
+        <div class="q-item done">
+            <span>Quiz question 3</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 4</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 5</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 6</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 7</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 8</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 9</span>
+        </div>
+
+        <div class="q-item">
+            <span>Quiz question 10</span>
+        </div>
+
+    </div>
+
+</div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+<section id="result" class="hidden">
+    <h2>Result</h2>
+    <p id="score"></p>
+    <p id="status"></p>
+</section>
 
 </main>
 
 <script src="js/script.js"></script>
+
 </body>
 </html>
