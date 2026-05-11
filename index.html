@@ -12,6 +12,9 @@
 
 <section id="quiz-container">
 
+    <div class="top-progress">
+        <div class="top-progress-fill" id="topProgress"></div>
+    </div>
     <div class="layout">
 
         <div class="quiz-left">
@@ -19,17 +22,14 @@
             <article class="quiz-card">
                 <h2 id="question">Loading...</h2>
                 <div id="options"></div>
+                <p id="validation-msg"></p>
             </article>
 
             <nav>
-                <button id="prev">Previous</button>
-                <button id="next">Next</button>
-            </nav>
-
-            <footer>
-                <button id="submit">Submit</button>
-                <button id="reset">Reset</button>
-            </footer>
+    <button id="prev">Previous</button>
+    <button id="next">Next</button>
+    <button id="submit">Submit</button>
+</nav>
 
         </div>
 
@@ -48,7 +48,7 @@
 
                 <p class="timer-label">Timer Remaining</p>
             </div>
-
+<!-- 
 <div class="question-list-card">
 
     <div class="list-header" id="toggleQuestions">
@@ -101,7 +101,7 @@
 
     </div>
 
-</div>
+</div> -->
 
         </aside>
 
@@ -110,14 +110,41 @@
 </section>
 
 <section id="result" class="hidden">
-    <h2>Result</h2>
+<div class="result-card">
+    <h1>Quiz Completed</h1>
+
     <p id="score"></p>
+
     <p id="status"></p>
+
+<button id="view-review">
+    View Review
+</button>
+
+    <button id="reset-result">
+        Restart Quiz
+    </button>
+</div>
 </section>
+<div id="review-page" class="hidden">
+
+    <div class="review-card">
+
+        <h1>Answer Review</h1>
+
+        <div id="review-list"></div>
+
+        <button id="back-result">
+            Back to Result
+        </button>
+
+    </div>
+
+</div>
 
 </main>
 
-<script src="js/script.js"></script>
+<script src="js/script.js" defer></script>
 
 </body>
 </html>
