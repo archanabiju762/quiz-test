@@ -1,306 +1,89 @@
-const questionBank = [
-    {
-        question: "What is HTML?",
-        options: [
-            "Programming Language",
-            "Markup Language",
-            "Database",
-            "Operating System"
-        ],
-        answer: 1
-    },
-    {
-        question: "What does CSS stand for?",
-        options: [
-            "Color Style Sheets",
-            "Cascading Style Sheets",
-            "Computer Style Sheets",
-            "Creative Style System"
-        ],
-        answer: 1
-    },
-    {
-        question: "What is JavaScript used for?",
-        options: [
-            "Styling",
-            "Structure",
-            "Logic",
-            "Database"
-        ],
-        answer: 2
-    },
-    {
-        question: "Which HTML tag is used for headings?",
-        options: [
-            "p",
-            "h1",
-            "span",
-            "div"
-        ],
-        answer: 1
-    },
-    {
-        question: "What does DOM stand for?",
-        options: [
-            "Document Object Model",
-            "Data Object Method",
-            "Design Object Model",
-            "Document Order Model"
-        ],
-        answer: 0
-    },
-    {
-        question: "Which function prints output in console?",
-        options: [
-            "print()",
-            "log()",
-            "console.log()",
-            "write()"
-        ],
-        answer: 2
-    },
-    {
-        question: "Which keyword declares a variable in JavaScript?",
-        options: [
-            "var",
-            "int",
-            "string",
-            "define"
-        ],
-        answer: 0
-    },
-    {
-        question: "Which HTML tag is used for links?",
-        options: [
-            "link",
-            "a",
-            "href",
-            "url"
-        ],
-        answer: 1
-    },
-    {
-        question: "Which CSS property creates flex layout?",
-        options: [
-            "display: block",
-            "display: flex",
-            "display: inline",
-            "display: grid"
-        ],
-        answer: 1
-    },
-    {
-        question: "Which unit is responsive?",
-        options: [
-            "px",
-            "%",
-            "cm",
-            "mm"
-        ],
-        answer: 1
-    },
-    {
-        question: "Which company developed JavaScript?",
-        options: [
-            "Microsoft",
-            "Google",
-            "Netscape",
-            "Apple"
-        ],
-        answer: 2
-    },
-{
-    question: "Which method converts JSON data into JavaScript object?",
-    options: [
-        "JSON.parse()",
-        "JSON.stringify()",
-        "JSON.convert()",
-        "JSON.object()"
-    ],
-    answer: 0
-},
-    {
-        question: "Which method is used to select an element by ID?",
-        options: [
-            "querySelectorAll()",
-            "getElementById()",
-            "getElementsByClass()",
-            "selectById()"
-        ],
-        answer: 1
-    },
-    {
-        question: "Which HTML attribute specifies an image source?",
-        options: [
-            "href",
-            "src",
-            "alt",
-            "link"
-        ],
-        answer: 1
-    },
-    {
-        question: "What is the correct extension for JavaScript files?",
-        options: [
-            ".java",
-            ".script",
-            ".js",
-            ".jsx"
-        ],
-        answer: 2
-    },
-    {
-        question: "Which CSS property changes text color?",
-        options: [
-            "font-color",
-            "background",
-            "color",
-            "text-style"
-        ],
-        answer: 2
-    },
-    {
-        question: "Which operator is used for strict equality in JavaScript?",
-        options: [
-            "=",
-            "==",
-            "===",
-            "!="
-        ],
-        answer: 2
-    },
-    {
-        question: "Which HTML tag creates a paragraph?",
-        options: [
-            "para",
-            "text",
-            "p",
-            "paragraph"
-        ],
-        answer: 2
-    },
-    {
-        question: "Which event occurs when a button is clicked?",
-        options: [
-            "onchange",
-            "onclick",
-            "onhover",
-            "onmouse"
-        ],
-        answer: 1
-    },
-    {
-        question: "Which CSS property adds space inside an element?",
-        options: [
-            "margin",
-            "spacing",
-            "padding",
-            "border"
-        ],
-        answer: 2
-    }
-];
+const CONFIG = {
+    QUIZ_TIME: 900, 
+    QUESTION_COUNT: 20,
+    CATEGORY: 18,
+    DIFFICULTY: "easy",
+    TYPE: "multiple",
+    PASS_PERCENTAGE: 50,
+    STORAGE_KEY: "quizState"
+};
 
-function shuffle(arr) {
-    return arr.sort(() => Math.random() - 0.5);
-}
-
-let questions = shuffle([...questionBank]);
-
+let questions = [];
 let currentQuestion = 0;
-
-let userAnswers =
+userAnswers =
     new Array(questions.length).fill(null);
-
-let timeleft = 300;
-
+let timeleft = CONFIG.QUIZ_TIME;
 let timerInterval;
 
+function secureRandomInt(max) {
+    const arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % max;
+}
 
+function shuffle(arr) {
+    const result = [...arr];
 
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = secureRandomInt(i + 1);
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+}
 
 function saveQuizState() {
-
     const quizData = {
-
-        questions: questions,
-
-        currentQuestion: currentQuestion,
-
-        userAnswers: userAnswers,
-
-        timeleft: timeleft
+        questions,
+        currentQuestion,
+        userAnswers,
+        timeleft
     };
 
     localStorage.setItem(
-        "quizState",
+        CONFIG.STORAGE_KEY,
         JSON.stringify(quizData)
     );
 }
 
-
-
 function loadQuizState() {
+    const savedData = localStorage.getItem(CONFIG.STORAGE_KEY);
 
-    const savedData =
-        localStorage.getItem("quizState");
+    if (!savedData) return false;
 
-    if (!savedData) return;
+    const parsedData = JSON.parse(savedData);
 
-    const parsedData =
-        JSON.parse(savedData);
+    questions = parsedData.questions;
+    currentQuestion = parsedData.currentQuestion;
+    userAnswers = parsedData.userAnswers;
+    timeleft = parsedData.timeleft;
 
-    questions =
-        parsedData.questions;
-
-    currentQuestion =
-        parsedData.currentQuestion;
-
-    userAnswers =
-        parsedData.userAnswers;
-
-    timeleft =
-        parsedData.timeleft;
+    return true;
 }
-
-
 
 function clearQuizState() {
-
-    localStorage.removeItem("quizState");
+    localStorage.removeItem(CONFIG.STORAGE_KEY);
 }
 
-
-
-
 function loadQuestion() {
-
     const q = questions[currentQuestion];
-
-    const submitBtn =
-        document.getElementById("submit");
-
-    const nextBtn =
-        document.getElementById("next");
-
+    
+    const submitBtn = document.getElementById("submit");
+    const nextBtn = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
     document.getElementById("question").textContent =
         `${currentQuestion + 1}. ${q.question}`;
 
-    const optionsDiv =
-        document.getElementById("options");
-
+    const optionsDiv = document.getElementById("options");
     optionsDiv.innerHTML = "";
 
     q.options.forEach((option, index) => {
 
-        const optionId =
-            `option-${index}`;
+        const optionId = `option-${index}`;
 
-        const label =
-            document.createElement("label");
+        const label = document.createElement("label");
 
         label.setAttribute("for", optionId);
-
         label.setAttribute("tabindex", "0");
 
         label.innerHTML = `
@@ -309,32 +92,22 @@ function loadQuestion() {
                 id="${optionId}"
                 name="answer"
                 value="${index}"
-                ${
-                    userAnswers[currentQuestion] === index
-                        ? "checked"
-                        : ""
-                }
+                ${userAnswers[currentQuestion] === index ? "checked" : ""}
             >
-
             <span>${option}</span>
         `;
 
         label.addEventListener("keydown", (e) => {
 
-            if (
-                e.key === "Enter" ||
-                e.key === " "
-            ) {
+            if (e.key === "Enter" || e.key === " ") {
 
                 e.preventDefault();
 
-                const radio =
-                    label.querySelector("input");
+                const radio = label.querySelector("input");
 
                 radio.checked = true;
 
-                userAnswers[currentQuestion] =
-                    Number(radio.value);
+                userAnswers[currentQuestion] = Number(radio.value);
 
                 saveQuizState();
 
@@ -348,84 +121,64 @@ function loadQuestion() {
     });
 
     const checkedOption =
-        document.querySelector(
-            'input[name="answer"]:checked'
-        );
+        document.querySelector('input[name="answer"]:checked');
 
     if (checkedOption) {
-
         checkedOption.focus();
     }
-
+if (currentQuestion === 0) {
+    prevBtn.style.display = "none";
+} else {
+    prevBtn.style.display = "block";
+}
     updateProgressBar();
 
-    if (currentQuestion === questions.length - 1) {
-
-        submitBtn.style.display = "block";
-
-        nextBtn.style.display = "none";
-
-    } else {
-
-        submitBtn.style.display = "none";
-
-        nextBtn.style.display = "block";
-    }
+if (currentQuestion === 0) {
+    nextBtn.style.display = "block";
+    submitBtn.style.display = "none";
+}
+else if (currentQuestion === questions.length - 1) {
+    submitBtn.style.display = "block";
+    nextBtn.style.display = "none";
+}
+else {
+    submitBtn.style.display = "none";
+    nextBtn.style.display = "block";
+}
 }
 
-
-
 function startTimer() {
-
     clearInterval(timerInterval);
 
-    const timerDisplay =
-        document.getElementById("timer");
-
-    const circle =
-        document.querySelector(".ring-progress");
+    const timerDisplay = document.getElementById("timer");
+    const circle = document.querySelector(".ring-progress");
 
     const radius = 52;
+    const circumference = 2 * Math.PI * radius;
 
-    const circumference =
-        2 * Math.PI * radius;
-
-    circle.style.strokeDasharray =
-        circumference;
+    circle.style.strokeDasharray = circumference;
 
     timerInterval = setInterval(() => {
-
         timeleft--;
 
         saveQuizState();
 
-        let min =
-            Math.floor(timeleft / 60);
-
-        let sec =
-            timeleft % 60;
+        const min = Math.floor(timeleft / 60);
+        const sec = timeleft % 60;
 
         timerDisplay.textContent =
             `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
 
-        const progress =
-            timeleft / 300;
-
+        const progress = timeleft / CONFIG.QUIZ_TIME;
         circle.style.strokeDashoffset =
             circumference * (1 - progress);
 
         if (timeleft <= 0) {
-
             clearInterval(timerInterval);
-
             submitQuiz(true);
         }
-
     }, 1000);
 }
-
-
-
 
 function updateProgressBar() {
 
@@ -436,24 +189,34 @@ function updateProgressBar() {
         `${progress}%`;
 }
 
-
-
-
 function submitQuiz(isTimeout = false) {
-
+  console.log(userAnswers);
     const quizContainer =
         document.getElementById("quiz-container");
 
-    if (
-        !isTimeout &&
-        userAnswers[currentQuestion] === null
-    ) {
+    if (!isTimeout) {
 
-        document.getElementById("validation-msg")
-            .textContent =
-            "Please select an answer before submitting.";
+        const unansweredQuestions = [];
 
-        return;
+        questions.forEach((_, index) => {
+
+            if (
+                userAnswers[index] === null ||
+                userAnswers[index] === undefined
+            ) {
+                unansweredQuestions.push(index + 1);
+            }
+        });
+
+        if (unansweredQuestions.length > 0) {
+
+            alert(
+                `Please answer all questions before submitting.\n\n` +
+                `Unanswered Questions: ${unansweredQuestions.join(", ")}`
+            );
+
+            return;
+        }
     }
 
     clearInterval(timerInterval);
@@ -463,7 +226,6 @@ function submitQuiz(isTimeout = false) {
     questions.forEach((q, i) => {
 
         if (userAnswers[i] === q.answer) {
-
             score++;
         }
     });
@@ -474,14 +236,16 @@ function submitQuiz(isTimeout = false) {
         document.getElementById("result");
 
     resultPage.classList.remove("hidden");
-
     resultPage.classList.add("show");
 
     document.getElementById("score").textContent =
         `Your Score: ${score}/${questions.length}`;
 
+    const passMark =
+        (questions.length * CONFIG.PASS_PERCENTAGE) / 100;
+
     document.getElementById("status").textContent =
-        score >= questions.length / 2
+        score >= passMark
             ? "Status: PASS"
             : "Status: FAIL";
 
@@ -495,7 +259,6 @@ function submitQuiz(isTimeout = false) {
 
 
 
-
 function showReview() {
 
     const reviewList =
@@ -505,23 +268,19 @@ function showReview() {
 
     questions.forEach((q, index) => {
 
-        const userAnswerIndex =
-            userAnswers[index];
+        const userAnswerIndex = userAnswers[index];
 
-        const correctAnswerIndex =
-            q.answer;
+        const correctAnswerIndex = q.answer;
 
         const isCorrect =
             userAnswerIndex === correctAnswerIndex;
 
-        const reviewItem =
-            document.createElement("div");
+        const reviewItem = document.createElement("div");
 
         reviewItem.className =
             `review-item ${isCorrect ? "correct" : ""}`;
 
         reviewItem.innerHTML = `
-
             <div class="review-question">
                 ${index + 1}. ${q.question}
             </div>
@@ -533,13 +292,11 @@ function showReview() {
                         ? "correct-text"
                         : "wrong-text"
                 }">
-
                     ${
                         userAnswerIndex !== null
                             ? q.options[userAnswerIndex]
                             : "Not Answered"
                     }
-
                 </span>
             </div>
 
@@ -562,22 +319,102 @@ function showReview() {
 }
 
 
+function decodeHTML(text) {
 
+    const txt = document.createElement("textarea");
+
+    txt.innerHTML = text;
+
+    return txt.value;
+}
+async function fetchQuestions() {
+
+    try {
+
+        const hasSavedData = loadQuizState();
+
+        if (hasSavedData) {
+            loadQuestion();
+            startTimer();
+            return;
+        }
+
+        const previewURL =
+            "https://opentdb.com/api.php?amount=40&category=18&difficulty=easy&type=multiple";
+
+        console.log("Preview API:", previewURL);
+
+
+        const apiURL =
+            `https://opentdb.com/api.php?` +
+            `amount=${CONFIG.QUESTION_COUNT}` +
+            `&category=${CONFIG.CATEGORY}` +
+            `&difficulty=${CONFIG.DIFFICULTY}` +
+            `&type=${CONFIG.TYPE}`;
+
+        const response = await fetch(apiURL);
+
+        const data = await response.json();
+
+        console.log(data);
+
+        questions = data.results.map(q => {
+
+            const options = shuffle([
+                ...q.incorrect_answers,
+                q.correct_answer
+            ]);
+
+            const decodedOptions =
+                options.map(option => decodeHTML(option));
+
+            const decodedCorrect =
+                decodeHTML(q.correct_answer);
+
+            return {
+
+                question: decodeHTML(q.question),
+
+                options: decodedOptions,
+
+                answer:
+                    decodedOptions.indexOf(decodedCorrect)
+            };
+        });
+
+        userAnswers =
+            new Array(questions.length).fill(null);
+
+        loadQuestion();
+
+        startTimer();
+
+    } catch (error) {
+    console.log("Error fetching questions:", error);
+
+    const questionBox = document.getElementById("question");
+    const optionsBox = document.getElementById("options");
+
+    if (questionBox) {
+        questionBox.textContent =
+            "⚠️ Failed to load quiz questions. Please refresh.";
+    }
+
+    if (optionsBox) {
+        optionsBox.innerHTML = "";
+    }
+
+    const validation = document.getElementById("validation-msg");
+    if (validation) {
+        validation.textContent =
+            "Unable to fetch questions from server.";
+    }
+}
+}
 
 document.addEventListener("DOMContentLoaded", () => {
 
-loadQuizState();
-
-if (!localStorage.getItem("quizState")) {
-
-    questions = shuffle([...questionBank]);
-}
-
-loadQuestion();
-
-startTimer();
-
-
+    fetchQuestions();
 
     document.getElementById("options")
         .addEventListener("change", (e) => {
@@ -585,15 +422,35 @@ startTimer();
             userAnswers[currentQuestion] =
                 Number(e.target.value);
 
-            document.getElementById("validation-msg")
-                .textContent = "";
+            document.getElementById(
+                "validation-msg"
+            ).textContent = "";
 
             saveQuizState();
         });
 
+        document.getElementById("view-review")
+    .setAttribute("tabindex", "0");
 
+document.getElementById("reset-result")
+    .setAttribute("tabindex", "0");
+    document.getElementById("view-review")
+    .addEventListener("keydown", (e) => {
 
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            showReview();
+        }
+    });
 
+document.getElementById("reset-result")
+    .addEventListener("keydown", (e) => {
+
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            document.getElementById("reset-result").click();
+        }
+    });
     document.getElementById("next").onclick = () => {
 
         const validation =
@@ -618,101 +475,7 @@ startTimer();
             saveQuizState();
         }
     };
-document.addEventListener("keydown", (e) => {
 
-    const validation =
-        document.getElementById("validation-msg");
-
-    const options =
-        document.querySelectorAll(
-            'input[name="answer"]'
-        );
-
-    const selectedIndex =
-        [...options].findIndex(
-            option => option.checked
-        );
-
-    if (e.key === "ArrowRight") {
-
-        if (userAnswers[currentQuestion] === null) {
-
-            validation.textContent =
-                "Please select an answer before continuing.";
-
-            return;
-        }
-
-        validation.textContent = "";
-
-        if (currentQuestion < questions.length - 1) {
-
-            currentQuestion++;
-
-            loadQuestion();
-
-            saveQuizState();
-        }
-    }
-
-    if (e.key === "ArrowLeft") {
-
-        validation.textContent = "";
-
-        if (currentQuestion > 0) {
-
-            currentQuestion--;
-
-            loadQuestion();
-
-            saveQuizState();
-        }
-    }
-
-    if (e.key === "ArrowDown") {
-
-        e.preventDefault();
-
-        let nextIndex =
-            selectedIndex + 1;
-
-        if (nextIndex >= options.length) {
-
-            nextIndex = 0;
-        }
-
-        options[nextIndex].checked = true;
-
-        userAnswers[currentQuestion] =
-            Number(options[nextIndex].value);
-
-        options[nextIndex].focus();
-
-        saveQuizState();
-    }
-
-    if (e.key === "ArrowUp") {
-
-        e.preventDefault();
-
-        let prevIndex =
-            selectedIndex - 1;
-
-        if (prevIndex < 0) {
-
-            prevIndex = options.length - 1;
-        }
-
-        options[prevIndex].checked = true;
-
-        userAnswers[currentQuestion] =
-            Number(options[prevIndex].value);
-
-        options[prevIndex].focus();
-
-        saveQuizState();
-    }
-});
     document.getElementById("prev").onclick = () => {
 
         if (currentQuestion > 0) {
@@ -725,20 +488,108 @@ document.addEventListener("keydown", (e) => {
         }
     };
 
+    document.addEventListener("keydown", (e) => {
 
+        const validation =
+            document.getElementById("validation-msg");
 
+        const options =
+            document.querySelectorAll(
+                'input[name="answer"]'
+            );
 
-    document.getElementById("submit").onclick =
-        submitQuiz;
+        const selectedIndex =
+            [...options].findIndex(
+                option => option.checked
+            );
 
+        if (e.key === "ArrowRight") {
 
+            if (userAnswers[currentQuestion] === null) {
 
+                validation.textContent =
+                    "Please select an answer before continuing.";
+
+                return;
+            }
+
+            validation.textContent = "";
+
+            if (currentQuestion < questions.length - 1) {
+
+                currentQuestion++;
+
+                loadQuestion();
+
+                saveQuizState();
+            }
+        }
+
+        if (e.key === "ArrowLeft") {
+
+            validation.textContent = "";
+
+            if (currentQuestion > 0) {
+
+                currentQuestion--;
+
+                loadQuestion();
+
+                saveQuizState();
+            }
+        }
+
+        if (e.key === "ArrowDown") {
+
+            e.preventDefault();
+
+            let nextIndex = selectedIndex + 1;
+
+            if (nextIndex >= options.length) {
+                nextIndex = 0;
+            }
+
+            options[nextIndex].checked = true;
+
+            userAnswers[currentQuestion] =
+                Number(options[nextIndex].value);
+
+            options[nextIndex].focus();
+
+            saveQuizState();
+        }
+
+        if (e.key === "ArrowUp") {
+
+            e.preventDefault();
+
+            let prevIndex = selectedIndex - 1;
+
+            if (prevIndex < 0) {
+                prevIndex = options.length - 1;
+            }
+
+            options[prevIndex].checked = true;
+
+            userAnswers[currentQuestion] =
+                Number(options[prevIndex].value);
+
+            options[prevIndex].focus();
+
+            saveQuizState();
+        }
+    });
+
+    document.getElementById("submit")
+    .addEventListener("click", (e) => {
+
+        e.preventDefault();
+
+        submitQuiz();
+    });
 
     document.getElementById("view-review").onclick =
         showReview;
-
-
-
 
     document.getElementById("back-result").onclick = () => {
 
@@ -749,24 +600,17 @@ document.addEventListener("keydown", (e) => {
             .classList.add("show");
     };
 
-
-
-
     document.getElementById("reset-result").onclick = () => {
 
         currentQuestion = 0;
 
-        userAnswers =
-            new Array(questions.length).fill(null);
+        userAnswers = [];
 
-        timeleft = 300;
+        timeleft = CONFIG.QUIZ_TIME;
 
         clearInterval(timerInterval);
 
         clearQuizState();
-
-        questions =
-            shuffle([...questionBank]);
 
         document.getElementById("result")
             .classList.remove("show");
@@ -782,19 +626,11 @@ document.addEventListener("keydown", (e) => {
 
         quizContainer.style.display = "block";
 
-        quizContainer.style.opacity = "1";
+        document.getElementById(
+            "validation-msg"
+        ).textContent = "";
 
-        quizContainer.style.transform =
-            "translateY(0)";
-
-        document.getElementById("validation-msg")
-            .textContent = "";
-
-        loadQuestion();
-
-        updateProgressBar();
-
-        startTimer();
+        fetchQuestions();
 
         window.scrollTo({
             top: 0,
